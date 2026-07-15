@@ -8,7 +8,7 @@ const Header = () => {
         { path: "/orders", label: "Заказы" },
         { path: "/favorites", label: "Избранные" },
         { path: "/cart", label: "Корзина" },
-        { path: "/auth", label: "Войти" },
+        { path: "/sign-in", label: "Войти" },
     ]
 
     return (

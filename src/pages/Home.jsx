@@ -22,6 +22,7 @@ const Home = () => {
                     <ProductCard
                         key={product._id}
                         product={product}
+                        showFavoriteButton
                     />
                 ))}
             </div>

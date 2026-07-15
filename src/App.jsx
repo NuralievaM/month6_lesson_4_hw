@@ -5,7 +5,8 @@ import Layout from "./components/Layout"
 import SingleProductPage from "./pages/SingleProductPage"
 import FavoritesPage from "./pages/FavoritesPage"
 import CartPage from "./pages/CartPage"
-import AuthPage from "./pages/AuthPage"
+import LoginPage from "./pages/LoginPage"
+import RegisterPage from "./pages/RegisterPage"
 
 function App() {
 
@@ -18,9 +19,9 @@ function App() {
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/favorites" element={<FavoritesPage/>} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/auth" element={<AuthPage />} />
         </Route>
-        
+        <Route path="/sign-in" element={<LoginPage />} />
+        <Route path="/sign-up" element={<RegisterPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
