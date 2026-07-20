@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom"
 import { FaHeart, FaRegHeart } from "react-icons/fa"
 import { useState } from "react"
-import { useAddToFavorites} from "../hooks/favorites/useAddToFavorites"
+import { useAddToFavorites } from "../hooks/favorites/useAddToFavorites"
 import { useRemoveFromFavorites } from "../hooks/favorites/useRemoveFromFavorites"
+import { useAddToCart } from "../hooks/cart/useAddToCart"
 import UnauthorizedModal from "./UnauthorizedModal"
 
 const ProductCard = ({ product, showFavoriteButton = false }) => {
@@ -11,7 +12,7 @@ const ProductCard = ({ product, showFavoriteButton = false }) => {
     const [isModalOpen, setIsModalOpen] = useState(false)
     const { mutate: addFavorite } = useAddToFavorites()
     const { mutate: removeFavorite } = useRemoveFromFavorites()
-
+    const { mutate: addToCart } = useAddToCart()
     const handleFavorite = (e) => {
 
         e.preventDefault()
@@ -30,6 +31,24 @@ const ProductCard = ({ product, showFavoriteButton = false }) => {
             addFavorite(product._id)
         }
 
+    }
+
+
+    const handleAddToCart = (e) => {
+        e.preventDefault()
+        e.stopPropagation()
+
+        const token = localStorage.getItem("token")
+
+        if (!token) {
+            setIsModalOpen(true)
+            return
+        }
+
+        addToCart({
+            productId: product._id,
+            quantity: 1,
+        })
     }
 
     return (
@@ -77,7 +96,12 @@ const ProductCard = ({ product, showFavoriteButton = false }) => {
                         <p className="text-2xl font-bold">
                             {product.price} сом
                         </p>
-
+                        <button
+                            onClick={handleAddToCart}
+                            className="w-full rounded-lg bg-black px-4 py-2 text-white cursor-pointer transition hover:opacity-90"
+                        >
+                            Добавить в корзину
+                        </button>
                         <div className="space-y-1 text-sm text-gray-600">
                             <p>
                                 <span className="font-medium">Категория:</span>{" "}

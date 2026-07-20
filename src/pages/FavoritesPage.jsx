@@ -2,14 +2,18 @@ import ProductCard from "../components/ProductCard"
 import UnauthorizedModal from "../components/UnauthorizedModal"
 import { useFavorites } from "../hooks/favorites/useFavorites"
 import { useNavigate } from "react-router-dom"
+import { useAuthStore } from "../store/useAuthStore"
 
 
 const FavoritesPage = () => {
-  const {data, isLoading, error} = useFavorites()
+  const { data, isLoading, error } = useFavorites()
   const navigate = useNavigate()
-  const token = localStorage.getItem("token")
 
-  if (!token) {
+  const isAuth = useAuthStore(
+    (state) => state.isAuth
+  )
+
+  if (!isAuth) {
     return (
       <UnauthorizedModal
         isOpen
