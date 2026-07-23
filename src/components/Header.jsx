@@ -46,7 +46,7 @@ const Header = () => {
                     {isAuth ? (
                         <button
                             onClick={() => mutate()}
-                            className="cursor-pointer pb-1 text-sm font-medium text-gray-500 hover:text-black"
+                            className="pb-1 text-sm font-medium text-gray-500 hover:text-black"
                         >
                             Выйти
                         </button>

@@ -67,7 +67,7 @@ const ProductCard = ({ product, showFavoriteButton = false }) => {
 
                     {showFavoriteButton && (
                         <button
-                            className="absolute right-4 top-4 z-10 cursor-pointer rounded-full bg-white p-2 shadow"
+                            className="absolute right-4 top-4 z-10  rounded-full bg-white p-2 shadow"
                             onClick={handleFavorite}
                         >
                             {isFavorite ? (
@@ -98,7 +98,7 @@ const ProductCard = ({ product, showFavoriteButton = false }) => {
                         </p>
                         <button
                             onClick={handleAddToCart}
-                            className="w-full rounded-lg bg-black px-4 py-2 text-white cursor-pointer transition hover:opacity-90"
+                            className="w-full rounded-lg bg-black px-4 py-2 text-white  transition hover:opacity-90"
                         >
                             Добавить в корзину
                         </button>

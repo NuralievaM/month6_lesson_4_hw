@@ -1,17 +1,27 @@
+import { useState } from "react"
+import OrderFormModal from "../components/OrderFormModal"
 import UnauthorizedModal from "../components/UnauthorizedModal"
 import { useCart } from "../hooks/cart/useCart"
 import { useUpdateCart } from "../hooks/cart/useUpdateCart"
 import { useRemoveFromCart } from "../hooks/cart/useRemoveFromCart"
 import { useClearCart } from "../hooks/cart/useClearCart"
+import { useCreateOrder } from "../hooks/orders/useCreateOrder"
+
 import { useNavigate } from "react-router-dom"
-import { useAuthStore} from "../store/useAuthStore"
+import { useAuthStore } from "../store/useAuthStore"
+import { calculateTotalPrice } from "../utils/calculateTotalPrice"
+import { toast } from "react-toastify"
 
 const CartPage = () => {
   const { data, isLoading, error } = useCart()
   const { mutate: updateCart } = useUpdateCart()
   const { mutate: removeFromCart } = useRemoveFromCart()
   const { mutate: clearCart } = useClearCart()
+  const { mutate: createOrder, isPending } = useCreateOrder()
+
   const navigate = useNavigate()
+
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   const handleIncrease = (productId, quantity) => {
     updateCart({
@@ -36,6 +46,27 @@ const CartPage = () => {
   const handleClearCart = () => {
     clearCart()
   }
+
+  const handleCreateOrder = ({ deliveryAddress, comment }) => {
+    const items = cart.map((item) => ({
+      productId: item.product._id,
+      quantity: item.quantity,
+      price: item.product.price,
+    }))
+
+    createOrder({ items, deliveryAddress, comment },
+      {
+        onSuccess: () => {
+          toast.success("Заказ успешно оформлен!")
+          clearCart()
+          setIsModalOpen(false)
+          setTimeout(() => { navigate("/orders") }, 1500)
+        },
+      }
+    )
+  }
+
+
   const isAuth = useAuthStore(
     (state) => state.isAuth
   )
@@ -50,15 +81,7 @@ const CartPage = () => {
   }
 
   const cart = data?.data?.items || []
-
-  if (error?.response?.status === 401) {
-    return (
-      <UnauthorizedModal
-        isOpen
-        onClose={() => navigate("/")}
-      />
-    )
-  }
+  const totalPrice = calculateTotalPrice(cart)
 
   if (isLoading && !error) {
     return <p className="text-gray-500">Загрузка...</p>
@@ -70,12 +93,31 @@ const CartPage = () => {
         Корзина
       </h1>
       {cart.length > 0 && (
-        <button
-          className="mb-6 rounded-lg bg-red-500 px-4 py-2 text-white cursor-pointer"
-          onClick={handleClearCart}
-        >
-          Очистить корзину
-        </button>
+        <>
+          <p className="mb-4 text-2xl font-bold">
+            Общая сумма: {totalPrice} сом
+          </p>
+           <OrderFormModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onSubmit={handleCreateOrder}
+            isPending={isPending}
+          />
+           <div className="mb-6 flex gap-4">
+          <button
+            className="mb-6 rounded-lg bg-blue-500 px-4 py-2 text-white "
+            onClick={() => setIsModalOpen(true)}
+          >
+            Оформить заказ
+          </button>
+          <button
+            className="mb-6 rounded-lg bg-red-500 px-4 py-2 text-white "
+            onClick={handleClearCart}
+          >
+            Очистить корзину
+          </button>
+          </div>
+        </>
       )}
       {cart.length === 0 ? (
         <p className="text-gray-500">
@@ -113,7 +155,7 @@ const CartPage = () => {
                 </p>
                 <div className="flex items-center gap-3">
                   <button
-                    className="rounded bg-gray-200 px-3 py-1 cursor-pointer"
+                    className="rounded bg-gray-200 px-3 py-1"
                     onClick={() =>
                       handleDecrease(
                         item.product._id,
@@ -127,7 +169,7 @@ const CartPage = () => {
                   <span>{item.quantity}</span>
 
                   <button
-                    className="rounded bg-gray-200 px-3 py-1 cursor-pointer"
+                    className="rounded bg-gray-200 px-3 py-1"
                     onClick={() =>
                       handleIncrease(
                         item.product._id,
@@ -140,7 +182,7 @@ const CartPage = () => {
                 </div>
 
                 <button
-                  className="w-full rounded-lg bg-red-500 py-2 text-white cursor-pointer"
+                  className="w-full rounded-lg bg-red-500 py-2 text-white"
                   onClick={() => handleRemove(item.product._id)}
                 >
                   Удалить товар

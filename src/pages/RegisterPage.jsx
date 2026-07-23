@@ -85,7 +85,7 @@ const RegisterPage = () => {
                 <button
                     type="submit"
                     disabled={isPending}
-                    className="w-full rounded-lg bg-black py-3 text-white transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                    className="w-full rounded-lg bg-black py-3 text-white transition hover:opacity-90 disabled:opacity-50 cursor-pointe"
                 >
                     {isPending
                         ? "Регистрация..."

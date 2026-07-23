@@ -72,7 +72,7 @@ const LoginPage = () => {
                 <button
                     type="submit"
                     disabled={isPending}
-                    className="w-full cursor-pointer rounded-lg bg-black py-3 text-white transition hover:opacity-90 disabled:opacity-50"
+                    className="w-full  rounded-lg bg-black py-3 text-white transition hover:opacity-90 disabled:opacity-50"
                 >
                     {isPending ? "Вход..." : "Войти"}
                 </button>

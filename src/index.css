@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+
 html {
   scrollbar-gutter: stable;
 }
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+

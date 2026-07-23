@@ -18,14 +18,14 @@ const UnauthorizedModal=({ isOpen, onClose }) =>{
 
                 <div className="flex gap-2 justify-end">
                     <button
-                        className="cursor-pointer px-4 py-2 border rounded-lg"
+                        className="px-4 py-2 border rounded-lg"
                         onClick={onClose}
                     >
                         Закрыть
                     </button>
 
                     <button
-                        className=" cursor-pointer px-4 py-2 bg-black text-white rounded-lg"
+                        className="  px-4 py-2 bg-black text-white rounded-lg"
                         onClick={() =>{
                                 window.open("/sign-in", "_blank")
                                 navigate("/")
